@@ -674,4 +674,131 @@ Future<void> mergeTaskDelta(TaskDelta remoteDelta) async {
       ],
     },
   },
+  {
+    id: "guba-erp-fleet-hrms",
+    slug: "guba-erp-fleet-hrms",
+    title: "Guba ERP — Fleet, GPS & Biometric HRMS",
+    headline: "Enterprise Fleet Live GPS Tracking, Fuel Management & Biometric Attendance ERP",
+    problemStatement:
+      "Enterprise clients needed unified visibility over vehicle fleets, fuel consumption, and physical employee attendance without disconnected manual spreadsheets.",
+    category: "Full-Stack / Realtime",
+    year: "2026",
+    status: "Production",
+    featured: false,
+    image: null,
+    liveUrl: "#",
+    githubUrl: "#",
+    stack: ["ERP", "GPS Telemetry", "WebSockets", "Biometric Devices", "HRMS", "PostgreSQL"],
+    metrics: [
+      { label: "Live GPS Sync", value: "Real-Time", delta: "Streamed telemetry" },
+      { label: "Fuel Audit Tracking", value: "100%", delta: "Automated logs" },
+      { label: "Biometric Sync", value: "Direct", delta: "Device to HRMS" },
+    ],
+    rfc: {
+      summary:
+        "Built core ERP modules at Guba Technologies including Fleet Management with GPS tracker hardware integration, live vehicle tracking, fuel management, and HRMS with biometric attendance device synchronization.",
+      decisions: [
+        {
+          topic: "Vehicle & Fuel Telemetry",
+          chosen: "Live GPS Tracker Ingestion & Automated Fuel Ledger",
+          alternative: "Manual End-of-Day Trip Logs",
+          rationale:
+            "Enabled real-time route visibility, odometer/fuel reconciliation, and immediate anomaly detection across active fleet vehicles.",
+        },
+        {
+          topic: "Attendance Integration",
+          chosen: "Direct Biometric Device-to-HRMS Sync Pipeline",
+          alternative: "CSV Export / Manual Import",
+          rationale:
+            "Eliminated manual payroll attendance errors by syncing punch logs directly from biometric terminals into HRMS shift and leave records.",
+        },
+      ],
+      technicalHurdles: [],
+      schemaSummary:
+        "Relational ERP schemas covering fleet vehicles, GPS telemetry logs, fuel vouchers, biometric device punches, and HRMS attendance records.",
+      futureImprovements: [
+        "Predictive maintenance alerts based on cumulative GPS mileage and fuel efficiency trends.",
+      ],
+    },
+  },
+  {
+    id: "guba-ess-mobile",
+    slug: "guba-ess-mobile",
+    title: "Guba ESS — Multi-Tenant ERP Mobile App",
+    headline: "Multi-Tenant Employee Self-Service App with 4 Company UI Themes & 5 ERP Modules",
+    problemStatement:
+      "Multiple client organizations needed a unified mobile self-service portal for daily ERP workflows while preserving their own brand identity and UI experience.",
+    category: "Mobile / Full-Stack",
+    year: "2026",
+    status: "Production",
+    featured: false,
+    image: null,
+    liveUrl: "#",
+    githubUrl: "#",
+    stack: ["Mobile App", "Multi-Tenant", "HRMS", "Procurement", "Property Mgmt", "Accounting", "CRM"],
+    metrics: [
+      { label: "ERP Modules", value: "5 Modules", delta: "HRMS to CRM" },
+      { label: "Tenant UIs", value: "4 Themes", delta: "Company-specific" },
+      { label: "Architecture", value: "Multi-Tenant", delta: "Shared core" },
+    ],
+    rfc: {
+      summary:
+        "Engineered a multi-tenant ESS mobile application for the Guba ERP suite integrating HRMS, Procurement, Property Management, Accounting, and CRM modules with 4 distinct company-specific UI themes.",
+      decisions: [
+        {
+          topic: "Multi-Company UI Architecture",
+          chosen: "Tenant-Aware Theme & Layout Engine (4 Distinct Company UIs)",
+          alternative: "4 Separate Codebases & App Builds",
+          rationale:
+            "Allowed 4 client companies to run distinct branded interfaces from a single maintainable multi-tenant mobile codebase.",
+        },
+      ],
+      technicalHurdles: [],
+      schemaSummary:
+        "Tenant-isolated API contracts for employee leave/attendance, procurement approvals, asset tracking, accounting ledgers, and CRM pipelines.",
+      futureImprovements: [
+        "Push notification routing per tenant for instant procurement and leave approvals.",
+      ],
+    },
+  },
+  {
+    id: "guba-official-web",
+    slug: "guba-official-web",
+    title: "Guba Technologies — Official Website & Social Hub",
+    headline: "Company Website Redesign with Integrated Social Media Management",
+    problemStatement:
+      "The legacy corporate site lacked modern visual hierarchy and required external tools to publish and coordinate company social media updates.",
+    category: "Full-Stack",
+    year: "2026",
+    status: "Production",
+    featured: false,
+    image: null,
+    liveUrl: "#",
+    githubUrl: "#",
+    stack: ["React", "TailwindCSS", "Social Media Mgmt", "CMS", "Responsive UI"],
+    metrics: [
+      { label: "UI Redesign", value: "100%", delta: "Modern responsive" },
+      { label: "Social Integration", value: "Built-In", delta: "Unified workflow" },
+      { label: "Brand Experience", value: "Upgraded", delta: "Official web" },
+    ],
+    rfc: {
+      summary:
+        "Redesigned and built the official Guba Technologies company website and integrated a Social Media Management module for streamlined content publishing and brand engagement.",
+      decisions: [
+        {
+          topic: "Content & Social Workflow",
+          chosen: "Integrated Social Media Management Module",
+          alternative: "Disconnected Third-Party Dashboards",
+          rationale:
+            "Centralized corporate announcements, product showcases, and social media scheduling within the company web platform.",
+        },
+      ],
+      technicalHurdles: [],
+      schemaSummary:
+        "Modular web sections for Guba ERP products, company services, and integrated social media post management.",
+      futureImprovements: [
+        "Automated engagement analytics dashboard for cross-channel social campaigns.",
+      ],
+    },
+  },
 ];

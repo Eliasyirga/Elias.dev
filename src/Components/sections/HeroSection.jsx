@@ -12,14 +12,14 @@ export const HeroSection = ({ onSwitchToTerminal }) => {
   return (
     <section
       id="hero"
-      className="relative w-full min-h-[88vh] lg:min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-white dark:bg-[#14151a] border-b border-zinc-200 dark:border-white/10 overflow-hidden"
+      className="relative w-full lg:min-h-[78vh] grid grid-cols-1 lg:grid-cols-2 bg-white dark:bg-[#14151a] border-b border-zinc-200 dark:border-white/10 overflow-hidden"
     >
       {/* Left 50%: Editorial Typography & CTA */}
       <motion.div
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        className="flex flex-col justify-center px-4 sm:px-12 lg:px-16 xl:px-20 py-10 sm:py-14 lg:py-20 space-y-5 sm:space-y-6"
+        className="flex flex-col justify-center px-4 sm:px-12 lg:px-16 xl:px-20 py-9 sm:py-12 lg:py-14 space-y-5 sm:space-y-6"
       >
         <div className="space-y-3">
           <p className="font-display text-lg sm:text-xl font-extrabold tracking-wide uppercase text-[#141416] dark:text-zinc-200">
@@ -112,7 +112,7 @@ export const HeroSection = ({ onSwitchToTerminal }) => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.7 }}
-        className="relative h-[300px] sm:h-[400px] lg:h-auto lg:min-h-full bg-[#e6e7e9] dark:bg-zinc-900 overflow-hidden group"
+        className="relative h-[280px] sm:h-[360px] lg:h-auto lg:min-h-full bg-[#e6e7e9] dark:bg-zinc-900 overflow-hidden group"
       >
         <img
           src="/vv.webp"

@@ -78,7 +78,7 @@ export const ExperienceTimelineSection = () => {
                 </p>
               </div>
               <ul className="space-y-1 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed font-sans">
-                {exp.highlights.slice(0, 2).map((item, i) => (
+                {exp.highlights.map((item, i) => (
                   <li key={i} className="flex items-start gap-2">
                     <span className="text-[#f5a623] font-bold">•</span>
                     <span>{item}</span>

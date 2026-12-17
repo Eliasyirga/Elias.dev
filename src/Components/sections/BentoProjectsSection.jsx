@@ -66,8 +66,8 @@ export const BentoProjectsSection = ({ onSelectProject }) => {
             transition={{ duration: 0.4, delay: Math.min(idx * 0.05, 0.2) }}
             className="bg-white dark:bg-[#14151a] border border-zinc-200/90 dark:border-white/10 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col overflow-hidden"
           >
-            {/* Thumbnail */}
-            {project.image && (
+            {/* Thumbnail or Editorial Placeholder */}
+            {project.image ? (
               <div
                 onClick={() => onSelectProject(project)}
                 className="relative aspect-[16/10] bg-zinc-900 overflow-hidden cursor-pointer"
@@ -89,6 +89,33 @@ export const BentoProjectsSection = ({ onSelectProject }) => {
                     FEATURED RFC
                   </span>
                 )}
+              </div>
+            ) : (
+              <div
+                onClick={() => onSelectProject(project)}
+                className="relative aspect-[16/10] bg-[#141416] p-6 flex flex-col justify-between overflow-hidden cursor-pointer border-b border-white/10"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="px-2.5 py-0.5 bg-[#f5a623] text-[#141416] font-mono text-[10px] font-extrabold uppercase tracking-wider">
+                    GUBA TECHNOLOGIES
+                  </span>
+                  <span className="font-mono text-[10px] text-zinc-400 uppercase">
+                    {project.status || "PRODUCTION"}
+                  </span>
+                </div>
+                <div className="space-y-1">
+                  <div className="font-display text-xl sm:text-2xl font-black text-white leading-tight group-hover:text-[#f5a623] transition-colors">
+                    {project.title}
+                  </div>
+                  <div className="font-mono text-[11px] text-zinc-400 line-clamp-2">
+                    {project.headline}
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#f5a623] font-bold uppercase tracking-wider">
+                  <FileCode className="w-3.5 h-3.5" />
+                  <span>CLICK TO INSPECT ARCHITECTURE</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </div>
               </div>
             )}
 
@@ -127,7 +154,7 @@ export const BentoProjectsSection = ({ onSelectProject }) => {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  {project.liveUrl && (
+                  {project.liveUrl && project.liveUrl !== "#" && (
                     <a
                       href={project.liveUrl}
                       target="_blank"
@@ -138,7 +165,7 @@ export const BentoProjectsSection = ({ onSelectProject }) => {
                       <ExternalLink className="w-4 h-4" />
                     </a>
                   )}
-                  {project.githubUrl && (
+                  {project.githubUrl && project.githubUrl !== "#" && (
                     <a
                       href={project.githubUrl}
                       target="_blank"

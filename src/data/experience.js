@@ -4,6 +4,21 @@
 
 export const experience = [
   {
+    id: "guba-technologies",
+    role: "Software Developer",
+    company: "Guba Technologies",
+    location: "Addis Ababa, Ethiopia",
+    period: "August 2026 – Present",
+    type: "Industry",
+    status: "Current",
+    highlights: [
+      "Engineered core ERP modules including Fleet Management (GPS tracker hardware integration, live vehicle tracking, and fuel management) and contributed to HRMS with biometric attendance device integration.",
+      "Built a multi-tenant ESS mobile application for the ERP spanning HRMS, Procurement, Property Management, Accounting, and CRM modules with 4 distinct company-specific UI themes.",
+      "Redesigned and built the Guba Technologies official company website and integrated a Social Media Management module into the platform.",
+    ],
+    tech: ["ERP", "Fleet & GPS", "Biometric Integration", "Multi-Tenant Mobile", "HRMS", "CRM", "Web"],
+  },
+  {
     id: "alyah-software",
     role: "Full-Stack Software Engineer Intern",
     company: "Alyah Software",
