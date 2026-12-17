@@ -1,7 +1,7 @@
 import React, { Suspense, lazy } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { ThemeProvider } from "./context/ThemeContext";
-import { Spinner } from "./Components/common/Spinner";
+import { StreamLoader } from "./Components/common/Spinner";
 import { ErrorBoundary } from "./Components/common/ErrorBoundary";
 
 const HomePage = lazy(() => import("./pages/HomePage"));
@@ -35,7 +35,7 @@ const router = createBrowserRouter([
 function App() {
   return (
     <ThemeProvider>
-      <Suspense fallback={<Spinner size="lg" label="INITIALIZING WORKSTATION..." className="min-h-screen bg-[#f8fafc] dark:bg-zinc-950 text-zinc-900 dark:text-white" />}>
+      <Suspense fallback={<StreamLoader />}>
         <RouterProvider router={router} />
       </Suspense>
     </ThemeProvider>

@@ -146,6 +146,15 @@
   box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.25);
 }
 
+@keyframes stream-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
+.animate-stream-slide {
+  animation: stream-slide 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 @keyframes pulse-subtle {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.85; transform: scale(1.02); }
