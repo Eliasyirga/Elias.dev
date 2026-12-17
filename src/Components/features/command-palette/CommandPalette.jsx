@@ -54,6 +54,7 @@ export const CommandPalette = ({ isOpen, onClose, onSwitchToTerminal }) => {
     { id: "nav-hero", title: "Home / Hero Top", group: "Navigation", icon: Sparkles, action: () => scrollToSection("#hero") },
     { id: "nav-about", title: "About Me & Stats", group: "Navigation", icon: FileText, action: () => scrollToSection("#about") },
     { id: "nav-experience", title: "Resume (Education & Experience)", group: "Navigation", icon: FileText, action: () => scrollToSection("#experience") },
+    { id: "nav-skills", title: "Skills & Tech Stack (/skills)", group: "Navigation", icon: Code2, action: () => { navigate("/skills"); onClose(); } },
     { id: "nav-projects", title: "Portfolio & RFC Case Studies", group: "Navigation", icon: Code2, action: () => scrollToSection("#projects") },
     { id: "nav-credentials", title: "Testimonials & Credentials", group: "Navigation", icon: FileText, action: () => scrollToSection("#certificates") },
     { id: "nav-contact", title: "Contact & Direct Email", group: "Navigation", icon: Mail, action: () => scrollToSection("#contact") },

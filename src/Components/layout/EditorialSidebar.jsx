@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useTheme } from "../../context/ThemeContext";
 import {
   Home,
   User,
   Briefcase,
+  Code2,
   LayoutGrid,
   MessageSquareQuote,
   Send,
@@ -20,6 +22,7 @@ const NAV_ITEMS = [
   { id: "hero", label: "HOME", href: "#hero", icon: Home },
   { id: "about", label: "ABOUT ME", href: "#about", icon: User },
   { id: "experience", label: "RESUME", href: "#experience", icon: Briefcase },
+  { id: "skills", label: "SKILLS", href: "#skills", icon: Code2 },
   { id: "projects", label: "PORTFOLIO", href: "#projects", icon: LayoutGrid },
   { id: "certificates", label: "TESTIMONIALS", href: "#certificates", icon: MessageSquareQuote },
   { id: "contact", label: "CONTACT", href: "#contact", icon: Send },
@@ -28,13 +31,25 @@ const NAV_ITEMS = [
 export const EditorialSidebar = ({ onOpenCommandPalette, onSwitchToTerminal, sticky = false }) => {
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === "dark";
+  const navigate = useNavigate();
+  const location = useLocation();
   const [activeSection, setActiveSection] = useState("hero");
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
+    if (location.pathname === "/skills") {
+      setActiveSection("skills");
+      return;
+    }
+    if (location.pathname !== "/") {
+      setActiveSection("");
+      return;
+    }
+
     const handleScroll = () => {
       const scrollPos = window.scrollY + 260;
       for (const item of NAV_ITEMS) {
+        if (!item.href) continue;
         const el = document.getElementById(item.id);
         if (el) {
           const top = el.offsetTop;
@@ -50,12 +65,27 @@ export const EditorialSidebar = ({ onOpenCommandPalette, onSwitchToTerminal, sti
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [location.pathname]);
 
-  const scrollToSection = (e, href) => {
+  const handleNavClick = (e, item) => {
     e.preventDefault();
     setMobileOpen(false);
-    const target = document.querySelector(href);
+
+    if (item.route) {
+      navigate(item.route);
+      return;
+    }
+
+    if (location.pathname !== "/") {
+      navigate("/");
+      setTimeout(() => {
+        const target = document.querySelector(item.href);
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      }, 120);
+      return;
+    }
+
+    const target = document.querySelector(item.href);
     if (target) {
       target.scrollIntoView({ behavior: "smooth" });
     }
@@ -72,7 +102,7 @@ export const EditorialSidebar = ({ onOpenCommandPalette, onSwitchToTerminal, sti
         {/* Top Square Portrait */}
         <a
           href="#hero"
-          onClick={(e) => scrollToSection(e, "#hero")}
+          onClick={(e) => handleNavClick(e, NAV_ITEMS[0])}
           className="block w-full aspect-square overflow-hidden bg-zinc-900 relative group"
         >
           <img
@@ -157,7 +187,7 @@ export const EditorialSidebar = ({ onOpenCommandPalette, onSwitchToTerminal, sti
         <div className="flex items-center justify-between px-4 py-2.5">
           <a
             href="#hero"
-            onClick={(e) => scrollToSection(e, "#hero")}
+            onClick={(e) => handleNavClick(e, NAV_ITEMS[0])}
             className="flex items-center gap-2.5"
           >
             <img
@@ -203,8 +233,8 @@ export const EditorialSidebar = ({ onOpenCommandPalette, onSwitchToTerminal, sti
               return (
                 <a
                   key={item.id}
-                  href={item.href}
-                  onClick={(e) => scrollToSection(e, item.href)}
+                  href={item.route || item.href}
+                  onClick={(e) => handleNavClick(e, item)}
                   className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-bold tracking-widest uppercase transition-colors ${
                     isActive
                       ? "bg-[#f5a623] text-[#141416]"
@@ -241,8 +271,8 @@ export const EditorialSidebar = ({ onOpenCommandPalette, onSwitchToTerminal, sti
           return (
             <a
               key={item.id}
-              href={item.href}
-              onClick={(e) => scrollToSection(e, item.href)}
+              href={item.route || item.href}
+              onClick={(e) => handleNavClick(e, item)}
               title={item.label}
               className={`p-2 rounded-full transition-all duration-200 ${
                 isActive

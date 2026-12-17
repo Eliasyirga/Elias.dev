@@ -5,6 +5,7 @@ import { ModernFooter } from "../Components/layout/ModernFooter";
 import { HeroSection } from "../Components/sections/HeroSection";
 import { AboutSection } from "../Components/sections/AboutSection";
 import { BentoProjectsSection } from "../Components/sections/BentoProjectsSection";
+import { SkillsBentoSection } from "../Components/sections/SkillsBentoSection";
 import { ExperienceTimelineSection } from "../Components/sections/ExperienceTimelineSection";
 import { CertificatesSection } from "../Components/sections/CertificatesSection";
 import { ContactSection } from "../Components/sections/ContactSection";
@@ -122,6 +123,7 @@ export const HomePage = () => {
               <main className="divide-y divide-zinc-300/70 dark:divide-white/10">
                 <AboutSection />
                 <ExperienceTimelineSection />
+                <SkillsBentoSection />
                 <BentoProjectsSection onSelectProject={(p) => setActiveProjectModal(p)} />
                 <CertificatesSection />
                 <ContactSection />
