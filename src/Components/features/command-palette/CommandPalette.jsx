@@ -81,7 +81,7 @@ export const CommandPalette = ({ isOpen, onClose, onSwitchToTerminal }) => {
 
   const externalItems = [
     { id: "ext-github", title: "GitHub Profile (@eliasyirga)", group: "External Links", icon: Github, action: () => window.open("https://github.com/eliasyirga", "_blank") },
-    { id: "ext-linkedin", title: "LinkedIn Profile", group: "External Links", icon: Linkedin, action: () => window.open("https://linkedin.com/in/elias-yirga-44a19b2a7", "_blank") },
+    { id: "ext-linkedin", title: "LinkedIn Profile", group: "External Links", icon: Linkedin, action: () => window.open("https://www.linkedin.com/in/elias-yirga-079337439/", "_blank") },
     { id: "ext-email", title: "Send Email (eliasyirga575@gmail.com)", group: "External Links", icon: Mail, action: () => window.location.href = "mailto:eliasyirga575@gmail.com" },
   ];
 

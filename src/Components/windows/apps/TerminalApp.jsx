@@ -232,8 +232,8 @@ export const TerminalApp = () => {
           type: "output",
           text: `Direct Communication Channels:
   Email   : eliasyirga575@gmail.com
-  Telegram: https://t.me/Elawazza (@Elawazza)
-  LinkedIn: https://linkedin.com/in/elias-yirga-44a19b2a7
+  Telegram: https://t.me/eliasy_1994 (@Elawazza)
+  LinkedIn: https://www.linkedin.com/in/elias-yirga-079337439/
   GitHub  : https://github.com/eliasyirga`,
         });
         break;

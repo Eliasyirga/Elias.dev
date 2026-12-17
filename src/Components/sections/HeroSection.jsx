@@ -84,7 +84,7 @@ export const HeroSection = ({ onSwitchToTerminal }) => {
             <Github className="w-4 h-4" />
           </a>
           <a
-            href="https://linkedin.com/in/elias-yirga-44a19b2a7"
+            href="https://www.linkedin.com/in/elias-yirga-079337439/"
             target="_blank"
             rel="noreferrer"
             className="p-2 rounded-full border border-zinc-200 dark:border-white/10 hover:border-[#f5a623] hover:text-[#f5a623] transition-colors"
@@ -93,11 +93,11 @@ export const HeroSection = ({ onSwitchToTerminal }) => {
             <Linkedin className="w-4 h-4" />
           </a>
           <a
-            href="https://t.me/Elawazza"
+            href="https://t.me/eliasy_1994"
             target="_blank"
             rel="noreferrer"
             className="p-2 rounded-full border border-zinc-200 dark:border-white/10 hover:border-[#f5a623] hover:text-[#f5a623] transition-colors"
-            title="Telegram @Elawazza"
+            title="Telegram @eliasy_1994"
           >
             <Send className="w-4 h-4" />
           </a>

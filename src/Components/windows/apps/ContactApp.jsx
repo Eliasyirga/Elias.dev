@@ -64,16 +64,16 @@ export const ContactApp = () => {
           <div className="space-y-2 font-mono text-xs">
             <div className="text-[10px] text-zinc-400 uppercase font-bold">Fast Channels</div>
             <a
-              href="https://t.me/Elawazza"
+              href="https://t.me/eliasy_1994"
               target="_blank"
               rel="noreferrer"
               className="flex items-center gap-2 p-2 rounded-xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-zinc-900 hover:border-cyan-500/50 text-zinc-700 dark:text-zinc-300 transition-all"
             >
               <Send className="w-3.5 h-3.5 text-sky-400" />
-              <span>Telegram: @Elawazza</span>
+              <span>Telegram: @eliasy_1994</span>
             </a>
             <a
-              href="https://linkedin.com/in/elias-yirga-44a19b2a7"
+              href="https://www.linkedin.com/in/elias-yirga-079337439/"
               target="_blank"
               rel="noreferrer"
               className="flex items-center gap-2 p-2 rounded-xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-zinc-900 hover:border-cyan-500/50 text-zinc-700 dark:text-zinc-300 transition-all"

@@ -296,7 +296,7 @@ export const CommandCenterWorkbench = () => {
       case "contact":
         newHistory.push({
           type: "output",
-          text: "Email: eliasyirga575@gmail.com\nTelegram: @Elawazza\nGitHub: github.com/eliasyirga\nLinkedIn: linkedin.com/in/elias-yirga-44a19b2a7",
+          text: "Email: eliasyirga575@gmail.com\nTelegram: @eliasy_1994\nGitHub: github.com/eliasyirga\nLinkedIn: linkedin.com/in/elias-yirga-44a19b2a7",
         });
         break;
       case "cv":
@@ -607,11 +607,11 @@ export const CommandCenterWorkbench = () => {
                 <Linkedin className="w-3.5 h-3.5 text-blue-500" />
               </a>
               <a
-                href="https://t.me/Elawazza"
+                href="https://t.me/eliasy_1994"
                 target="_blank"
                 rel="noreferrer"
                 className="p-2 rounded-xl border border-zinc-200 dark:border-white/5 bg-zinc-50 dark:bg-zinc-900 flex justify-center items-center text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-all hover:scale-105"
-                title="Telegram @Elawazza"
+                title="Telegram @eliasy_1994"
               >
                 <Send className="w-3.5 h-3.5 text-sky-400" />
               </a>
@@ -1278,14 +1278,14 @@ export const CommandCenterWorkbench = () => {
 
                   <div className="space-y-2 pt-2">
                     <a
-                      href="https://t.me/Elawazza"
+                      href="https://t.me/eliasy_1994"
                       target="_blank"
                       rel="noreferrer"
                       className="w-full flex items-center justify-between p-3 rounded-xl border border-zinc-200 dark:border-white/5 bg-zinc-50 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 hover:border-cyan-500 transition-colors"
                     >
                       <span className="flex items-center gap-2">
                         <Send className="w-4 h-4 text-sky-400" />
-                        <span>Telegram: @Elawazza</span>
+                        <span>Telegram: @eliasy_1994</span>
                       </span>
                       <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
                     </a>

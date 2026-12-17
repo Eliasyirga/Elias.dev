@@ -41,7 +41,7 @@ export const ModernFooter = () => {
               <Github className="w-4 h-4" />
             </a>
             <a
-              href="https://linkedin.com/in/elias-yirga-44a19b2a7"
+              href="https://www.linkedin.com/in/elias-yirga-079337439/"
               target="_blank"
               rel="noreferrer"
               className="p-2.5 bg-white/5 hover:bg-[#f5a623] hover:text-[#141416] text-zinc-300 transition-colors"
@@ -50,7 +50,7 @@ export const ModernFooter = () => {
               <Linkedin className="w-4 h-4" />
             </a>
             <a
-              href="https://t.me/Elawazza"
+              href="https://t.me/eliasy_1994"
               target="_blank"
               rel="noreferrer"
               className="p-2.5 bg-white/5 hover:bg-[#f5a623] hover:text-[#141416] text-zinc-300 transition-colors"

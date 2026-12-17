@@ -816,7 +816,7 @@ export const TerminalCommandView = ({ onSwitchToStream, onSelectProject }) => {
                   </a>
 
                   <a
-                    href="https://t.me/Elawazza"
+                    href="https://t.me/eliasy_1994"
                     target="_blank"
                     rel="noreferrer"
                     className="p-2.5 rounded-lg bg-zinc-950/80 border border-zinc-800 hover:border-cyan-500 flex items-center gap-2 transition-colors"
@@ -824,12 +824,12 @@ export const TerminalCommandView = ({ onSwitchToStream, onSelectProject }) => {
                     <Send className="w-4 h-4 text-sky-400 shrink-0" />
                     <div>
                       <div className="text-[10px] text-zinc-500">Telegram Direct</div>
-                      <div className="text-white font-mono text-[11px]">@Elawazza</div>
+                      <div className="text-white font-mono text-[11px]">@eliasy_1994</div>
                     </div>
                   </a>
 
                   <a
-                    href="https://linkedin.com/in/elias-yirga-44a19b2a7"
+                    href="https://www.linkedin.com/in/elias-yirga-079337439/"
                     target="_blank"
                     rel="noreferrer"
                     className="p-2.5 rounded-lg bg-zinc-950/80 border border-zinc-800 hover:border-cyan-500 flex items-center gap-2 transition-colors"
@@ -876,13 +876,13 @@ export const TerminalCommandView = ({ onSwitchToStream, onSelectProject }) => {
                     <span>Send Hiring Email</span>
                   </a>
                   <a
-                    href="https://t.me/Elawazza"
+                    href="https://t.me/eliasy_1994"
                     target="_blank"
                     rel="noreferrer"
                     className="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs flex items-center gap-1.5 transition-colors"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    <span>Telegram @Elawazza</span>
+                    <span>Telegram @eliasy_1994</span>
                   </a>
                   <a
                     href="/Elias_Yirga_CV.pdf"

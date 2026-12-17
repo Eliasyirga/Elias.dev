@@ -84,7 +84,7 @@ export const ContactSection = () => {
                 <span className="text-[10px] font-bold">GitHub</span>
               </a>
               <a
-                href="https://linkedin.com/in/elias-yirga-44a19b2a7"
+                href="https://www.linkedin.com/in/elias-yirga-079337439/"
                 target="_blank"
                 rel="noreferrer"
                 className="flex flex-col items-center justify-center gap-1.5 py-3 border border-zinc-200 dark:border-white/10 hover:border-[#f5a623] hover:text-[#f5a623] text-zinc-700 dark:text-zinc-300 transition-colors"
@@ -93,7 +93,7 @@ export const ContactSection = () => {
                 <span className="text-[10px] font-bold">LinkedIn</span>
               </a>
               <a
-                href="https://t.me/Elawazza"
+                href="https://t.me/eliasy_1994"
                 target="_blank"
                 rel="noreferrer"
                 className="flex flex-col items-center justify-center gap-1.5 py-3 border border-zinc-200 dark:border-white/10 hover:border-[#f5a623] hover:text-[#f5a623] text-zinc-700 dark:text-zinc-300 transition-colors"
