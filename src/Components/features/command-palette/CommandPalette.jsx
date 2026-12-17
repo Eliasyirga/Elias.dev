@@ -51,13 +51,13 @@ export const CommandPalette = ({ isOpen, onClose, onSwitchToTerminal }) => {
 
   // Build command groups
   const navigationItems = [
-    { id: "nav-hero", title: "Overview & Workstation Top", group: "Navigation", icon: Sparkles, action: () => scrollToSection("#hero") },
-    { id: "nav-about", title: "About Elias & Engineering Philosophy", group: "Navigation", icon: FileText, action: () => scrollToSection("#about") },
-    { id: "nav-projects", title: "Projects & RFC Case Studies", group: "Navigation", icon: Code2, action: () => scrollToSection("#projects") },
-    { id: "nav-skills", title: "Technical Capabilities Matrix", group: "Navigation", icon: Code2, action: () => scrollToSection("#skills") },
-    { id: "nav-experience", title: "Engineering Career Timeline", group: "Navigation", icon: FileText, action: () => scrollToSection("#experience") },
-    { id: "nav-credentials", title: "Certificates & Credentials", group: "Navigation", icon: FileText, action: () => scrollToSection("#certificates") },
-    { id: "nav-contact", title: "Contact & Communications", group: "Navigation", icon: Mail, action: () => scrollToSection("#contact") },
+    { id: "nav-hero", title: "Home / Hero Top", group: "Navigation", icon: Sparkles, action: () => scrollToSection("#hero") },
+    { id: "nav-about", title: "About Me & Stats", group: "Navigation", icon: FileText, action: () => scrollToSection("#about") },
+    { id: "nav-experience", title: "Resume (Education & Experience)", group: "Navigation", icon: FileText, action: () => scrollToSection("#experience") },
+    { id: "nav-projects", title: "Portfolio & RFC Case Studies", group: "Navigation", icon: Code2, action: () => scrollToSection("#projects") },
+    { id: "nav-credentials", title: "Testimonials & Credentials", group: "Navigation", icon: FileText, action: () => scrollToSection("#certificates") },
+    { id: "nav-contact", title: "Contact & Direct Email", group: "Navigation", icon: Mail, action: () => scrollToSection("#contact") },
+    { id: "nav-dossier", title: "Full Engineer Dossier (/about)", group: "Navigation", icon: FileText, action: () => { navigate("/about"); onClose(); } },
   ];
 
   const projectItems = projects.map((p) => ({
@@ -183,21 +183,21 @@ export const CommandPalette = ({ isOpen, onClose, onSwitchToTerminal }) => {
                         key={item.id}
                         onClick={item.action}
                         onMouseEnter={() => setSelectedIndex(idx)}
-                        className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left text-xs transition-colors ${
+                        className={`w-full flex items-center justify-between px-3 py-2.5 text-left text-xs transition-colors ${
                           isSelected
-                            ? "bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-50"
+                            ? "bg-[#f5a623] text-[#141416] font-bold"
                             : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
                         }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <Icon className="w-4 h-4 shrink-0 text-zinc-400" />
+                          <Icon className={`w-4 h-4 shrink-0 ${isSelected ? "text-[#141416]" : "text-zinc-400"}`} />
                           <span className="truncate font-medium">{item.title}</span>
                         </div>
                         <div className="flex items-center gap-2 shrink-0 ml-2">
-                          <span className="font-mono text-[10px] text-zinc-400 uppercase tracking-wider">
+                          <span className={`font-mono text-[10px] uppercase tracking-wider ${isSelected ? "text-[#141416]/80" : "text-zinc-400"}`}>
                             {item.group}
                           </span>
-                          {isSelected && <ArrowRight className="w-3.5 h-3.5 text-zinc-400" />}
+                          {isSelected && <ArrowRight className="w-3.5 h-3.5 text-[#141416]" />}
                         </div>
                       </button>
                     );

@@ -55,9 +55,9 @@ export const FloatingNavbar = ({ onOpenCommandPalette, onSwitchToTerminal }) => 
 
   const navLinks = [
     { num: "01", name: "Philosophy", href: "#about", id: "about" },
-    { num: "02", name: "Projects & RFCs", href: "#projects", id: "projects" },
-    { num: "03", name: "Capabilities", href: "#skills", id: "skills" },
-    { num: "04", name: "Track Record", href: "#experience", id: "experience" },
+    { num: "02", name: "Projects", href: "#projects", id: "projects" },
+    { num: "03", name: "Skills", href: "#skills", id: "skills" },
+    { num: "04", name: "Experience", href: "#experience", id: "experience" },
     { num: "05", name: "Credentials", href: "#certificates", id: "certificates" },
     { num: "06", name: "Contact", href: "#contact", id: "contact" },
   ];
@@ -96,7 +96,7 @@ export const FloatingNavbar = ({ onOpenCommandPalette, onSwitchToTerminal }) => 
       >
         {/* Scroll Progress Indicator Bar */}
         <div 
-          className="absolute bottom-0 left-0 h-[2px] bg-cyan-500 transition-all duration-100 ease-out z-20"
+          className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-cyan-500 via-blue-500 to-emerald-500 transition-all duration-150 ease-out z-20"
           style={{ width: `${scrollPercent}%` }}
         />
 

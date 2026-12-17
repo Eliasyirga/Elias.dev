@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { TerminalCommandView } from "../Components/features/terminal/TerminalCommandView";
-import { FloatingNavbar } from "../Components/layout/FloatingNavbar";
+import { EditorialSidebar } from "../Components/layout/EditorialSidebar";
 import { ModernFooter } from "../Components/layout/ModernFooter";
 import { HeroSection } from "../Components/sections/HeroSection";
-import { TechMarqueeSection } from "../Components/sections/TechMarqueeSection";
 import { AboutSection } from "../Components/sections/AboutSection";
 import { BentoProjectsSection } from "../Components/sections/BentoProjectsSection";
-import { SkillsBentoSection } from "../Components/sections/SkillsBentoSection";
 import { ExperienceTimelineSection } from "../Components/sections/ExperienceTimelineSection";
 import { CertificatesSection } from "../Components/sections/CertificatesSection";
 import { ContactSection } from "../Components/sections/ContactSection";
@@ -65,35 +63,35 @@ export const HomePage = () => {
   const effectiveMode = isMobile ? "stream" : layoutMode;
 
   return (
-    <div className="relative selection:bg-cyan-500 selection:text-white dark:selection:bg-cyan-400 dark:selection:text-zinc-950">
+    <div className="relative selection:bg-[#f5a623] selection:text-[#141416]">
       {/* View Mode Switcher Floating Pill: ONLY on desktop (hidden on mobile) */}
       {!isMobile && (
-        <div className="fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-[99990] hidden md:flex items-center gap-1.5 p-1.5 rounded-2xl bg-white/85 dark:bg-[#11131a]/85 backdrop-blur-xl border border-zinc-200/80 dark:border-white/10 shadow-2xl font-mono text-[10px] sm:text-[11px] select-none ring-1 ring-black/5 dark:ring-white/5">
+        <div className="fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-[99990] hidden md:flex items-center gap-1 p-1.5 rounded-full bg-[#141416] border border-white/15 shadow-2xl font-display text-[10px] sm:text-[11px] select-none">
           {/* Classic Scroll Stream */}
           <button
             onClick={() => setLayoutMode("stream")}
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl transition-all duration-200 ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-all duration-200 uppercase tracking-wider ${
               effectiveMode === "stream"
-                ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 font-bold shadow-md scale-102"
-                : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                ? "bg-[#f5a623] text-[#141416] font-extrabold shadow-sm"
+                : "text-zinc-400 hover:text-white font-bold"
             }`}
             title="Standard Streamline Portfolio View"
           >
-            <LayoutGrid className="w-3.5 h-3.5 text-emerald-500" />
+            <LayoutGrid className="w-3.5 h-3.5" />
             <span>STREAM</span>
           </button>
 
           {/* Interactive Terminal Command Mode */}
           <button
             onClick={() => setLayoutMode("terminal")}
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl transition-all duration-200 ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-all duration-200 uppercase tracking-wider ${
               effectiveMode === "terminal"
-                ? "bg-cyan-600 text-white font-bold shadow-md scale-102"
-                : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                ? "bg-[#f5a623] text-[#141416] font-extrabold shadow-sm"
+                : "text-zinc-400 hover:text-white font-bold"
             }`}
             title="Interactive Developer Terminal Command Mode"
           >
-            <Terminal className="w-3.5 h-3.5 text-cyan-300" />
+            <Terminal className="w-3.5 h-3.5" />
             <span>TERMINAL</span>
           </button>
         </div>
@@ -106,34 +104,32 @@ export const HomePage = () => {
           onSelectProject={(p) => setActiveProjectModal(p)}
         />
       ) : (
-        <div className="min-h-screen w-full overflow-x-hidden bg-[#f8fafc] dark:bg-[#09090b] bg-tech-grid text-zinc-900 dark:text-zinc-100 relative">
-          {/* Subtle Ambient Background Gradient Lighting Orbs */}
-          <div className="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
-            <div className="absolute top-[8%] left-[12%] w-[450px] h-[450px] rounded-full bg-cyan-500/5 dark:bg-cyan-500/10 blur-[120px]" />
-            <div className="absolute top-[42%] right-[10%] w-[550px] h-[550px] rounded-full bg-indigo-500/5 dark:bg-indigo-500/8 blur-[140px]" />
-            <div className="absolute top-[72%] left-[18%] w-[500px] h-[500px] rounded-full bg-emerald-500/5 dark:bg-emerald-500/10 blur-[130px]" />
-          </div>
-
-          <FloatingNavbar
-            onOpenCommandPalette={() => setCommandPaletteOpen(true)}
+        <div className="min-h-screen w-full overflow-x-clip bg-[#e6e7e9] dark:bg-[#0d0e11] text-[#141416] dark:text-zinc-100 relative">
+          {/* Full-Width Split 50/50 Editorial Hero (No Sidebar) */}
+          <HeroSection
             onSwitchToTerminal={!isMobile ? () => setLayoutMode("terminal") : undefined}
           />
 
-          <main className="space-y-6 sm:space-y-10">
-            <HeroSection
-              onSelectProject={(p) => setActiveProjectModal(p)}
+          {/* Below Hero: Sticky/Pinned Left Amber Sidebar + Main Content */}
+          <div className="lg:flex items-stretch">
+            <EditorialSidebar
+              sticky
+              onOpenCommandPalette={() => setCommandPaletteOpen(true)}
               onSwitchToTerminal={!isMobile ? () => setLayoutMode("terminal") : undefined}
             />
-            <TechMarqueeSection />
-            <AboutSection />
-            <BentoProjectsSection onSelectProject={(p) => setActiveProjectModal(p)} />
-            <SkillsBentoSection />
-            <ExperienceTimelineSection />
-            <CertificatesSection />
-            <ContactSection />
-          </main>
 
-          <ModernFooter />
+            <div className="flex-1 min-w-0">
+              <main className="divide-y divide-zinc-300/70 dark:divide-white/10">
+                <AboutSection />
+                <ExperienceTimelineSection />
+                <BentoProjectsSection onSelectProject={(p) => setActiveProjectModal(p)} />
+                <CertificatesSection />
+                <ContactSection />
+              </main>
+
+              <ModernFooter />
+            </div>
+          </div>
         </div>
       )}
 

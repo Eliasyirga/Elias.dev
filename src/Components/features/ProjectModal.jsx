@@ -62,24 +62,24 @@ export const ProjectModal = ({ project, onClose }) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
       <div 
-        className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#0e0e12] text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-white/10 shadow-2xl p-5 sm:p-8 space-y-6 my-auto"
+        className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-white dark:bg-[#14151a] text-[#141416] dark:text-zinc-100 border border-zinc-200 dark:border-white/10 shadow-2xl p-5 sm:p-8 space-y-6 my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Bar */}
         <div className="flex items-start justify-between gap-4 border-b border-zinc-200 dark:border-white/10 pb-5">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] sm:text-xs">
-              <span className="px-2.5 py-0.5 rounded-lg bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 font-black">
+              <span className="px-2.5 py-0.5 bg-[#f5a623] text-[#141416] font-extrabold uppercase">
                 {project.rfcId || "SPEC-001"}
               </span>
               <span className="text-zinc-500">
                 {project.category} // {project.year || "2026"}
               </span>
-              <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-bold">
+              <span className="px-2 py-0.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-bold">
                 [{project.status || "PRODUCTION"}]
               </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black tracking-tight font-sans">
+            <h2 className="font-display text-2xl sm:text-3xl font-black tracking-tight uppercase">
               {project.title}
             </h2>
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-mono">
@@ -97,7 +97,7 @@ export const ProjectModal = ({ project, onClose }) => {
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900/90 border border-zinc-200 dark:border-white/5 font-mono text-xs overflow-x-auto shadow-inner">
+        <div className="flex items-center gap-1.5 p-1 bg-zinc-100 dark:bg-zinc-900/90 border border-zinc-200 dark:border-white/5 font-mono text-xs overflow-x-auto">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -105,10 +105,10 @@ export const ProjectModal = ({ project, onClose }) => {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all whitespace-nowrap ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 transition-all whitespace-nowrap ${
                   isActive
-                    ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 font-bold shadow-sm"
-                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60"
+                    ? "bg-[#f5a623] text-[#141416] font-extrabold shadow-xs"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-[#141416] dark:hover:text-zinc-100 hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60"
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />

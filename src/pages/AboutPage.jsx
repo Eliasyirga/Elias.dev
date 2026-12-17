@@ -1,183 +1,178 @@
 import React, { useEffect } from "react";
-import { Layout } from "@/components/layout/Layout";
-import { skillCategories } from "@/data/skills";
-import { experience, education } from "@/data/experience";
-import { certificates, testimonials } from "@/data/testimonials";
-import { ChangelogFeed } from "@/components/features/changelog/ChangelogFeed";
-import { ContactSection } from "@/components/features/contact/ContactSection";
-import {
-  Terminal,
-  Layers,
-  Briefcase,
-  GraduationCap,
-  Award,
-  GitBranch,
-  ArrowUpRight,
-  FileText,
-} from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { EditorialSidebar } from "../Components/layout/EditorialSidebar";
+import { ModernFooter } from "../Components/layout/ModernFooter";
+import { skillCategories } from "../data/skills";
+import { experience, education } from "../data/experience";
+import { ArrowLeft, FileDown, Mail, ArrowUpRight, Layers, Briefcase, GraduationCap } from "lucide-react";
 
 export const AboutPage = () => {
+  const navigate = useNavigate();
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
   return (
-    <Layout>
-      <div className="pt-32 pb-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-20">
-        {/* Header Summary */}
-        <section className="space-y-6 pb-12 border-b border-zinc-850">
-          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-cyan-400">
-            <Terminal className="w-4 h-4" />
-            <span>ENGINEER SPECIFICATION // ELIAS YIRGA</span>
-          </div>
+    <div className="min-h-screen w-full bg-[#e6e7e9] dark:bg-[#0d0e11] text-[#141416] dark:text-zinc-100">
+      <EditorialSidebar />
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
-            Building reliable distributed services and zero-latency user interfaces.
-          </h1>
-
-          <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed max-w-3xl">
-            I am a full-stack engineer and computer engineering graduate specializing in the intersection of scalable backend data layers (PostgreSQL, Node.js, Redis) and low-latency frontend architecture (React, Next.js, Flutter). My engineering approach prioritizes transactional reliability, sub-100ms p95 latencies, and clean architectural boundaries.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-4 pt-2 font-mono text-xs">
-            <a
-              href="/Elias_Yirga_CV.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded bg-white text-zinc-950 font-semibold font-sans hover:bg-zinc-200 transition-colors"
+      <div className="lg:pl-60 xl:pl-64 min-h-screen flex flex-col justify-between overflow-x-hidden">
+        <main className="max-w-5xl mx-auto w-full px-4 sm:px-10 lg:px-14 py-10 sm:py-16 space-y-10 sm:space-y-14">
+          {/* Back Link */}
+          <div>
+            <button
+              onClick={() => navigate("/")}
+              className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#14151a] border border-zinc-300 dark:border-white/10 text-xs font-mono font-bold uppercase tracking-wider hover:border-[#f5a623] hover:text-[#f5a623] transition-colors"
             >
-              <FileText className="w-3.5 h-3.5" />
-              <span>Download CV (PDF)</span>
-            </a>
-            <a
-              href="mailto:eliasyirga575@gmail.com"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded border border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors"
-            >
-              <span>eliasyirga575@gmail.com</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </section>
-
-        {/* Technical Domain Matrix */}
-        <section className="space-y-8">
-          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-cyan-400 pb-2 border-b border-zinc-850">
-            <Layers className="w-4 h-4" />
-            <span>01 // ARCHITECTURE &amp; DOMAIN MATRIX</span>
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>BACK TO HOME</span>
+            </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {skillCategories.map((group, idx) => (
-              <div
-                key={idx}
-                className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-6 space-y-4"
+          {/* Framed Header */}
+          <div className="editorial-header-box">
+            <h1 className="font-display text-2xl sm:text-4xl lg:text-5xl font-black tracking-[0.08em] sm:tracking-[0.12em] uppercase text-[#141416] dark:text-white">
+              ENGINEER DOSSIER
+            </h1>
+          </div>
+
+          {/* Summary */}
+          <section className="bg-white dark:bg-[#14151a] border border-zinc-200 dark:border-white/10 p-6 sm:p-8 space-y-5 shadow-xs">
+            <span className="inline-block bg-[#f5a623] text-[#141416] px-3 py-1 font-mono text-xs font-extrabold uppercase tracking-wider">
+              ELIAS YIRGA — FULL-STACK &amp; DISTRIBUTED SYSTEMS
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-black text-[#141416] dark:text-white leading-tight">
+              Building reliable distributed services and zero-latency user interfaces.
+            </h2>
+            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
+              I am a full-stack engineer and Computer Engineering graduate from Bahir Dar University specializing in scalable backend data layers (PostgreSQL, PostGIS, Node.js, Redis) and modern frontend architecture (React, Next.js, Flutter).
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href="/Elias_Yirga_CV.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#f5a623] hover:bg-[#e09612] text-[#141416] font-display font-extrabold text-xs uppercase tracking-wider transition-colors"
               >
-                <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
-                  <h3 className="font-semibold text-sm text-white">{group.category}</h3>
-                  <span className="font-mono text-[11px] text-zinc-500">0{idx + 1}</span>
-                </div>
-                <div className="space-y-3">
-                  {group.items.map((item, itemIdx) => (
-                    <div
-                      key={itemIdx}
-                      className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 text-xs"
-                    >
-                      <div className="flex items-center gap-2">
-                        <span className="font-medium text-zinc-200">{item.name}</span>
-                        <span className="font-mono text-[10px] text-cyan-400 px-1.5 py-0.2 rounded bg-cyan-500/10">
-                          {item.experienceYears}
+                <FileDown className="w-3.5 h-3.5" />
+                <span>DOWNLOAD CV</span>
+              </a>
+              <a
+                href="mailto:eliasyirga575@gmail.com"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#141416] text-white hover:bg-black font-mono text-xs font-bold transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#f5a623]" />
+                <span>eliasyirga575@gmail.com</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </section>
+
+          {/* Technical Domain Matrix */}
+          <section className="space-y-6">
+            <h3 className="font-display text-sm sm:text-base font-extrabold uppercase tracking-[0.12em] flex items-center gap-2">
+              <Layers className="w-4 h-4 text-[#f5a623]" />
+              <span>TECHNICAL CAPABILITY MATRIX</span>
+            </h3>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {skillCategories.map((group, idx) => (
+                <div
+                  key={idx}
+                  className="bg-white dark:bg-[#14151a] border border-zinc-200 dark:border-white/10 p-6 space-y-4 shadow-xs"
+                >
+                  <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-white/10">
+                    <h4 className="font-display font-extrabold text-sm uppercase tracking-wider">
+                      {group.category}
+                    </h4>
+                    <span className="font-mono text-xs font-bold text-[#f5a623]">0{idx + 1}</span>
+                  </div>
+                  <div className="space-y-2.5">
+                    {group.items.map((item, itemIdx) => (
+                      <div
+                        key={itemIdx}
+                        className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 text-xs"
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className="font-bold text-[#141416] dark:text-zinc-200">{item.name}</span>
+                          <span className="font-mono text-[10px] bg-[#f5a623]/20 text-[#141416] dark:text-[#f5a623] px-1.5 py-0.5 font-bold">
+                            {item.experienceYears}
+                          </span>
+                        </div>
+                        <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                          {item.context}
                         </span>
                       </div>
-                      <span className="font-mono text-[11px] text-zinc-400">
-                        {item.context}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Engineering Experience Timeline */}
-        <section className="space-y-8">
-          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-cyan-400 pb-2 border-b border-zinc-850">
-            <Briefcase className="w-4 h-4" />
-            <span>02 // ENGINEERING HISTORY</span>
-          </div>
-
-          <div className="space-y-6">
-            {experience.map((exp) => (
-              <div
-                key={exp.id}
-                className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-6 space-y-3"
-              >
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
-                  <div>
-                    <h3 className="text-base font-semibold text-white">{exp.role}</h3>
-                    <div className="text-xs text-zinc-400 font-mono mt-0.5">
-                      {exp.company} • {exp.location}
-                    </div>
+                    ))}
                   </div>
-                  <span className="font-mono text-xs text-cyan-400 self-start sm:self-auto">
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Experience & Education */}
+          <section className="space-y-6">
+            <h3 className="font-display text-sm sm:text-base font-extrabold uppercase tracking-[0.12em] flex items-center gap-2">
+              <Briefcase className="w-4 h-4 text-[#f5a623]" />
+              <span>EXPERIENCE &amp; EDUCATION</span>
+            </h3>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {experience.map((exp) => (
+                <div
+                  key={exp.id}
+                  className="bg-[#141416] text-white p-6 space-y-3 shadow-md"
+                >
+                  <span className="inline-block bg-[#f5a623] text-[#141416] px-2.5 py-0.5 font-mono text-[10px] font-extrabold">
                     {exp.period}
                   </span>
+                  <div>
+                    <h4 className="font-display text-base font-extrabold">{exp.role}</h4>
+                    <p className="font-mono text-xs text-zinc-400">
+                      {exp.company} • {exp.location}
+                    </p>
+                  </div>
+                  <ul className="space-y-1.5 text-xs text-zinc-300">
+                    {exp.highlights.map((h, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <span className="text-[#f5a623] font-bold">•</span>
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
+              ))}
 
-                <ul className="space-y-2 text-xs sm:text-sm text-zinc-300 leading-relaxed list-disc list-inside">
-                  {exp.highlights.map((h, i) => (
-                    <li key={i}>{h}</li>
-                  ))}
-                </ul>
-
-                <div className="flex flex-wrap gap-2 pt-2 font-mono text-[11px] text-zinc-400">
-                  <span className="text-zinc-500">Tech:</span>
-                  <span>{exp.tech.join(", ")}</span>
+              {education.map((edu) => (
+                <div
+                  key={edu.id}
+                  className="bg-white dark:bg-[#14151a] border border-zinc-200 dark:border-white/10 p-6 space-y-3 shadow-xs"
+                >
+                  <span className="inline-block bg-[#f5a623] text-[#141416] px-2.5 py-0.5 font-mono text-[10px] font-extrabold">
+                    {edu.period}
+                  </span>
+                  <div>
+                    <h4 className="font-display text-base font-extrabold flex items-center gap-2">
+                      <GraduationCap className="w-4 h-4 text-[#f5a623]" />
+                      <span>{edu.degree}</span>
+                    </h4>
+                    <p className="font-mono text-xs text-zinc-500">
+                      {edu.institution} • {edu.location}
+                    </p>
+                  </div>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    {edu.highlights[0]}
+                  </p>
                 </div>
-              </div>
-            ))}
-          </div>
-        </section>
+              ))}
+            </div>
+          </section>
+        </main>
 
-        {/* Technical Changelog Feed */}
-        <section className="space-y-8">
-          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-cyan-400 pb-2 border-b border-zinc-850">
-            <GitBranch className="w-4 h-4" />
-            <span>03 // SYSTEM CHANGELOG &amp; REVISION LOG</span>
-          </div>
-
-          <ChangelogFeed />
-        </section>
-
-        {/* Credentials Registry */}
-        <section className="space-y-8">
-          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-cyan-400 pb-2 border-b border-zinc-850">
-            <Award className="w-4 h-4" />
-            <span>04 // VERIFIED CREDENTIALS</span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {certificates.map((cert) => (
-              <div
-                key={cert.id}
-                className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-4 space-y-2"
-              >
-                <div className="flex items-center justify-between text-xs font-mono text-zinc-500">
-                  <span>{cert.issuer}</span>
-                  <span>{cert.date}</span>
-                </div>
-                <h4 className="text-xs font-semibold text-zinc-200 line-clamp-2 font-sans">
-                  {cert.title}
-                </h4>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Contact Section */}
-        <ContactSection />
+        <ModernFooter />
       </div>
-    </Layout>
+    </div>
   );
 };
 

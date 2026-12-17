@@ -38,7 +38,7 @@ export const TerminalCommandView = ({ onSwitchToStream, onSelectProject }) => {
   const [history, setHistory] = useState([
     {
       type: "system",
-      text: "⚡ ELIAS YIRGA — INTERACTIVE DEVELOPER TERMINAL v3.4.0\nComputer Engineer & Full-Stack Systems Architect (Bahir Dar University)\nType 'help' for command list, 'neofetch' for system specs, or click any chip below.\nType 'stream' or click 'STREAM VIEW' in the top-right to return to the portfolio scroll view.",
+      text: "Windows PowerShell 7.4.6\nCopyright (C) Elias Yirga. All rights reserved.\n\nInstall the latest PowerShell features — Type 'help' (or 'Get-Help'), 'neofetch', or click a cmdlet below.\nType 'stream' or click 'STREAM VIEW' in the title bar to return to the portfolio.",
     },
     {
       type: "user",
@@ -98,7 +98,7 @@ export const TerminalCommandView = ({ onSwitchToStream, onSelectProject }) => {
       ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.fillStyle = "#10b981";
+      ctx.fillStyle = "#f5a623";
       ctx.font = `${fontSize}px monospace`;
 
       for (let i = 0; i < drops.length; i++) {
@@ -155,6 +155,7 @@ export const TerminalCommandView = ({ onSwitchToStream, onSelectProject }) => {
 
     switch (cmd) {
       case "help":
+      case "get-help":
       case "?":
         newHistory.push({
           type: "help",
@@ -177,6 +178,7 @@ export const TerminalCommandView = ({ onSwitchToStream, onSelectProject }) => {
         break;
 
       case "projects":
+      case "get-projects":
       case "ls":
       case "dir":
         newHistory.push({
@@ -390,107 +392,45 @@ export const TerminalCommandView = ({ onSwitchToStream, onSelectProject }) => {
   return (
     <div
       onClick={handleTerminalClick}
-      className="relative min-h-screen w-full flex flex-col bg-[#090b10] text-[#e2e8f0] font-mono selection:bg-cyan-500 selection:text-black overflow-hidden"
+      className="relative min-h-screen w-full flex flex-col bg-[#111214] text-zinc-200 font-mono selection:bg-zinc-200 selection:text-zinc-950 overflow-hidden"
     >
       {/* Optional Matrix Canvas Overlay */}
       {isMatrixMode && (
         <canvas
           ref={canvasRef}
-          className="absolute inset-0 pointer-events-none opacity-25 z-0"
+          className="absolute inset-0 pointer-events-none opacity-20 z-0"
         />
       )}
 
-      {/* Terminal Title Bar */}
-      <div className="relative z-10 flex items-center justify-between px-4 py-2.5 bg-[#0e111a] border-b border-zinc-800 text-xs select-none">
-        {/* Left Mac/Linux Style Window Dots */}
+      {/* Simple Minimal Title Bar */}
+      <div className="relative z-10 flex items-center justify-between px-4 py-2.5 bg-[#18191c] border-b border-white/10 text-xs select-none">
+        <div className="flex items-center gap-2.5 text-zinc-300">
+          <TerminalIcon className="w-3.5 h-3.5 text-zinc-400" />
+          <span className="font-semibold">Windows PowerShell</span>
+          <span className="text-zinc-500 hidden sm:inline">— PS C:\Users\Elias</span>
+        </div>
+
         <div className="flex items-center gap-2">
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              if (onSwitchToStream) onSwitchToStream();
-            }}
-            className="w-3 h-3 rounded-full bg-red-500 hover:bg-red-600 transition-colors flex items-center justify-center group"
-            title="Exit to Stream View"
-          >
-            <X className="w-2 h-2 text-red-950 opacity-0 group-hover:opacity-100" />
-          </button>
           <button
             onClick={(e) => {
               e.stopPropagation();
               setHistory([]);
             }}
-            className="w-3 h-3 rounded-full bg-yellow-500 hover:bg-yellow-600 transition-colors flex items-center justify-center group"
-            title="Clear Buffer"
+            className="px-2.5 py-1 rounded text-[11px] text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
           >
-            <Minus className="w-2 h-2 text-yellow-950 opacity-0 group-hover:opacity-100" />
-          </button>
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              setIsMatrixMode((prev) => !prev);
-            }}
-            className="w-3 h-3 rounded-full bg-emerald-500 hover:bg-emerald-600 transition-colors flex items-center justify-center group"
-            title="Toggle Matrix Mode"
-          >
-            <Square className="w-2 h-2 text-emerald-950 opacity-0 group-hover:opacity-100" />
-          </button>
-          <span className="text-zinc-500 text-[11px] ml-2 hidden sm:inline">
-            elias@dev-workstation: ~ (zsh)
-          </span>
-        </div>
-
-        {/* Center Status Badges */}
-        <div className="flex items-center gap-2 text-[10px] text-zinc-400">
-          <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 text-emerald-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="font-semibold hidden md:inline">SYSTEM ONLINE</span>
-          </div>
-          <div className="hidden lg:flex items-center gap-1 px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400">
-            <Cpu className="w-3 h-3 text-cyan-400" />
-            <span>NODE: ADDIS_ABABA ({currentTime})</span>
-          </div>
-        </div>
-
-        {/* Right Action Controls */}
-        <div className="flex items-center gap-1.5">
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              copyCli();
-            }}
-            className="flex items-center gap-1 px-2 py-1 rounded bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 text-[10px] transition-colors"
-            title="Copy CLI command"
-          >
-            {copiedCli ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-            <span className="hidden sm:inline">{copiedCli ? "COPIED" : "npx eliasyirga"}</span>
+            Clear
           </button>
 
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              setIsMatrixMode((prev) => !prev);
-            }}
-            className={`px-2 py-1 rounded text-[10px] transition-colors border ${
-              isMatrixMode
-                ? "bg-emerald-950/80 border-emerald-500 text-emerald-400 font-bold"
-                : "bg-zinc-800/80 border-zinc-700 text-zinc-300 hover:bg-zinc-700"
-            }`}
-            title="Toggle Matrix Digital Rain"
-          >
-            MATRIX
-          </button>
-
-          {/* Switch to Stream Button */}
           <button
             onClick={(e) => {
               e.stopPropagation();
               if (onSwitchToStream) onSwitchToStream();
             }}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-[10px] shadow-sm transition-all"
-            title="Return to standard Portfolio Stream view"
+            className="flex items-center gap-1.5 px-3 py-1 rounded bg-white text-zinc-950 hover:bg-zinc-200 font-semibold text-[11px] transition-colors"
+            title="Return to Portfolio Stream"
           >
             <LayoutGrid className="w-3 h-3" />
-            <span>STREAM VIEW</span>
+            <span>Stream View</span>
           </button>
         </div>
       </div>
@@ -501,18 +441,15 @@ export const TerminalCommandView = ({ onSwitchToStream, onSelectProject }) => {
           <div key={idx} className="space-y-1.5 leading-relaxed">
             {/* User Prompt Entry */}
             {item.type === "user" && (
-              <div className="flex items-center gap-2 text-cyan-400 font-bold">
-                <span className="text-emerald-400">elias@dev-workstation</span>
-                <span className="text-zinc-500">:</span>
-                <span className="text-blue-400">~</span>
-                <span className="text-zinc-400">$</span>
+              <div className="flex items-center gap-2">
+                <span className="text-zinc-400">PS C:\Users\Elias&gt;</span>
                 <span className="text-white">{item.text}</span>
               </div>
             )}
 
             {/* System Message */}
             {item.type === "system" && (
-              <div className="p-3 rounded-lg bg-zinc-900/80 border border-zinc-800/80 text-zinc-300 whitespace-pre-line text-xs">
+              <div className="text-zinc-400 whitespace-pre-line text-xs leading-relaxed pb-2">
                 {item.text}
               </div>
             )}
@@ -971,10 +908,7 @@ export const TerminalCommandView = ({ onSwitchToStream, onSelectProject }) => {
             }}
             className="flex items-center gap-2 text-xs sm:text-sm"
           >
-            <span className="text-emerald-400 font-bold shrink-0">elias@dev-workstation</span>
-            <span className="text-zinc-500 shrink-0">:</span>
-            <span className="text-blue-400 shrink-0">~</span>
-            <span className="text-cyan-400 font-bold shrink-0">$</span>
+            <span className="text-zinc-400 shrink-0">PS C:\Users\Elias&gt;</span>
             <input
               ref={inputRef}
               type="text"
@@ -982,7 +916,7 @@ export const TerminalCommandView = ({ onSwitchToStream, onSelectProject }) => {
               onChange={(e) => setInputVal(e.target.value)}
               onKeyDown={handleKeyDown}
               autoFocus
-              placeholder="Type command... (try: 'projects', 'cat bahirlink', 'skills', 'stream')"
+              placeholder="Type command (help, neofetch, projects, skills, clear)..."
               className="flex-1 bg-transparent text-white placeholder-zinc-600 focus:outline-none font-mono text-xs sm:text-sm"
             />
           </form>
@@ -991,12 +925,9 @@ export const TerminalCommandView = ({ onSwitchToStream, onSelectProject }) => {
         <div ref={terminalEndRef} />
       </div>
 
-      {/* Quick Action Chips Footer */}
-      <div className="relative z-10 p-2.5 px-4 bg-[#0e111a] border-t border-zinc-800 flex flex-wrap items-center justify-between gap-2 text-xs select-none">
+      {/* Simple Footer Bar */}
+      <div className="relative z-10 px-4 py-2 bg-[#18191c] border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs select-none">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[10px] text-zinc-500 font-semibold uppercase tracking-wider mr-1">
-            Quick Run:
-          </span>
           {quickChips.map((chip) => (
             <button
               key={chip}
@@ -1004,7 +935,7 @@ export const TerminalCommandView = ({ onSwitchToStream, onSelectProject }) => {
                 e.stopPropagation();
                 handleCommand(chip);
               }}
-              className="px-2 py-0.5 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-cyan-400 text-[10px] font-mono transition-colors"
+              className="px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white text-[11px] font-mono transition-colors"
             >
               {chip}
             </button>
